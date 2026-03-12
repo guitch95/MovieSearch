@@ -34,6 +34,12 @@ struct ContentView: View {
             }
         }
 //         .tabViewStyle(.page) //Allows to scroll between pages like onboarding pages style.
+//        .onAppear {
+//            if let config = APIConfig.shared {
+//                print(config.tmdbAPIKey)
+//                print(config.tmdbBaseURL)
+//            }
+//        }
     }
 }
 

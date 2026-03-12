@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HorizontalListView: View {
-    
+    // Nous permets de définir une String pour le Header lorsque l'on appelle la View
     let header : String
     // Arrays containing our testURL images
     var titles = [
@@ -18,7 +18,6 @@ struct HorizontalListView: View {
     ]
     
     var body: some View {
-        
         VStack(alignment: .leading){
             Text(header)
                 .font(.title)

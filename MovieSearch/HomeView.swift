@@ -22,6 +22,7 @@ struct HomeView: View {
                 // The views load when they are needed
                 LazyVStack {
                     // Loaded from a different thread not the main thread which is for the UI
+                    // Possibilité de passer l'enum Phase à la place de image
                     AsyncImage(url: URL(string: heroTestTitle)) { image in
                         image
                             .resizable()
@@ -33,7 +34,7 @@ struct HomeView: View {
 //                                    endPoint: .bottom
 //                                )
 //                            }
-//                        
+                        
                     } placeholder: {
                         // ProgressView sera activé le temps que l'image soit affiché.
                         // Le temps dépendra du temps de chargement.
@@ -42,6 +43,8 @@ struct HomeView: View {
                     // GeometryReader mesure l'espace disponible, puis utilise ces mesures
                     // Dans ce cas précis la frame permet d'éviter que le layout saute une
                     // fois que l'image a chargé
+                    // GeometryReader respecte les safe area.
+                    // Ici full width et 85% de l'espace dispo en height.
                     .frame(width: geo.size.width, height: geo.size.height * 0.85)
                     
                     HStack(spacing: 20) {
@@ -71,7 +74,7 @@ struct HomeView: View {
                                 .ghostButton()
                         }
                     }
-                    .padding(.bottom, 20)
+                    .padding(.bottom, 10)
                     HorizontalListView(header: Constants.trendingMovieString)
                     HorizontalListView(header: Constants.trendingTVString)
                     HorizontalListView(header: Constants.topRatedMovieString)
